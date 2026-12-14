@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+from xml.etree import ElementTree as element_tree
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -74,7 +74,7 @@ class TestConfigLanguageVar8(unittest.TestCase):
         }
         """
         xml_str = to_xml_string(parse_config(text))
-        root = ET.fromstring(xml_str)
+        root = element_tree.fromstring(xml_str)
         self.assertEqual(root.tag, "config")
         self.assertEqual(root.attrib.get("type"), "dict")
         entries = root.findall("entry")
@@ -110,7 +110,7 @@ class TestConfigLanguageVar8(unittest.TestCase):
                     text=True,
                 )
                 self.assertEqual(proc.returncode, 0, proc.stderr)
-                root = ET.parse(out_file).getroot()
+                root = element_tree.parse(out_file).getroot()
                 self.assertEqual(root.tag, "config")
 
 
